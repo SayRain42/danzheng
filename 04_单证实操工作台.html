@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0f5c55">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="单证通关">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>单证实操工作台 · 外贸单证备考资料包</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/mobile.css">
+</head>
+<body data-page="practice">
+  <div id="read-progress"></div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="00_开始这里.html"><span class="brand-mark">单</span>单证通关<small>外贸单证备考资料包</small></a>
+      <button class="nav-toggle" aria-label="打开导航菜单" aria-expanded="false">☰ 目录</button>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="00_开始这里.html" data-page="home">首页</a>
+        <a href="01_备考指南.html" data-page="guide">备考指南</a>
+        <a href="02_零基础学习手册.html" data-page="learn">学习手册</a>
+        <a href="03_题库与真题练习.html" data-page="quiz">题库练习</a>
+        <a href="04_单证实操工作台.html" data-page="practice">实操工作台</a>
+        <a href="05_考前冲刺速查.html" data-page="sprint">冲刺速查</a>
+        <a href="06_推荐书单.html" data-page="books">推荐书单</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">04 · 单证实操工作台</div>
+      <h1>把公式和单据，亲手做一遍</h1>
+      <p class="lead">看懂 ≠ 会做。这里用一笔模拟出口业务，把<strong>报价换算、商业发票、装箱单、海运提单、审单找错</strong>串起来练。先自己算、自己填，再点“核对答案”看结果；每题都附参考答案和易错提醒。</p>
+      <div class="tag-row">
+        <span class="tag tag-gold">报价 / 保险计算</span>
+        <span class="tag tag-blue">3 类单据填制</span>
+        <span class="tag tag-coral">审单找错</span>
+        <span class="tag tag-green">即时核对</span>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <p><span class="label">使用顺序：</span>先读 <a href="02_零基础学习手册.html">学习手册</a> 第 2、4、5、6、7、10 章，再来这里做。建议每次只练一个模块：先算对、填对，最后做“审单找错”。做完后去 <a href="03_题库与真题练习.html">题库</a> 刷对应章节题，效果最好。</p>
+    </div>
+
+    <!-- ================= 工具 1：报价与保险费计算器 ================= -->
+    <section class="tool-card" id="calc">
+      <div class="eyebrow">工具 1 · 计算题专项</div>
+      <h2>报价与保险费计算器</h2>
+      <p>考试常考 FOB、CFR、CIF 之间的换算，以及保险金额、保险费。输入数字，点“计算”，会同时给出<strong>结果和计算步骤</strong>，方便你对照自己的草稿。</p>
+      <div class="calc-grid">
+        <div class="calc-form">
+          <div class="field">
+            <label for="calc-type">计算类型</label>
+            <select id="calc-type">
+              <option value="cif_from_cfr">已知 CFR，求 CIF、保险金额、保险费</option>
+              <option value="cif_from_fob">已知 FOB + 运费，求 CIF</option>
+              <option value="fob_from_cif">已知 CIF + 运费，倒推 FOB</option>
+              <option value="insurance">已知 CIF，求保险金额、保险费</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calc-base" id="base-label">CFR 价（USD）</label>
+            <input id="calc-base" type="number" inputmode="decimal" step="0.01" min="0" placeholder="例如 100000">
+          </div>
+          <div class="field" id="freight-field">
+            <label for="calc-freight">运费（USD）</label>
+            <input id="calc-freight" type="number" inputmode="decimal" step="0.01" min="0" placeholder="例如 2000">
+          </div>
+          <div class="field">
+            <label for="calc-rate">保险费率（%）</label>
+            <input id="calc-rate" type="number" inputmode="decimal" step="0.01" min="0" value="1.2">
+          </div>
+          <div class="field">
+            <label for="calc-markup">投保加成率（%）</label>
+            <input id="calc-markup" type="number" inputmode="decimal" step="1" min="0" value="10">
+          </div>
+          <p class="calc-hint" id="calc-hint"></p>
+          <div class="calc-actions">
+            <button class="btn btn-primary btn-sm" id="calc-btn" type="button">计算</button>
+            <button class="btn btn-ghost btn-sm" id="calc-clear" type="button">清空</button>
+          </div>
+        </div>
+        <div class="calc-result" id="calc-result" aria-live="polite">
+          <div class="empty">填好左边的数字，点击“计算”，这里会显示结果和步骤。</div>
+        </div>
+      </div>
+      <div class="callout exam">
+        <p><span class="label">易错提醒：</span>① 题目说“按发票金额 110% 投保”，保险金额 = 发票金额 × 110%，保险费 = 保险金额 × 费率；② CFR 换算 CIF 时，分母是 <strong>1 − 1.1 × 费率</strong>，不是直接加保险费；③ 费率给的是百分数，计算时要除以 100；④ 先写公式再代数，最后检查币种和保留两位小数。</p>
+      </div>
+    </section>
+
+    <!-- ================= 工具 2：单据填制训练 ================= -->
+    <section class="tool-card" id="fill">
+      <div class="eyebrow">工具 2 · 制单专项</div>
+      <h2>单据填制训练</h2>
+      <p>下面是一笔模拟出口业务。请根据“业务资料”，分别填出商业发票、装箱单和海运提单的关键栏目。核对时<strong>忽略大小写、空格和常见标点差异</strong>；但关键文字、数字、港口、日期必须正确。</p>
+
+      <div class="pf-tabs" role="tablist" aria-label="单据类型">
+        <button class="pf-tab active" type="button" role="tab" aria-selected="true" data-target="pf-invoice">商业发票 Commercial Invoice</button>
+        <button class="pf-tab" type="button" role="tab" aria-selected="false" data-target="pf-packing">装箱单 Packing List</button>
+        <button class="pf-tab" type="button" role="tab" aria-selected="false" data-target="pf-bl">海运提单 B/L</button>
+      </div>
+
+      <!-- 商业发票 -->
+      <div class="pf-panel active" id="pf-invoice" role="tabpanel">
+        <div class="case-box">
+          <h4>业务资料 · 商业发票</h4>
+          <ul>
+            <li><strong>出口商/受益人：</strong>SHANGHAI SUNRISE TRADING CO., LTD., NO. 88 WEST ROAD, SHANGHAI, CHINA</li>
+            <li><strong>买方/开证申请人：</strong>GLOBAL HOME GOODS LLC, 1200 MARKET STREET, LOS ANGELES, CA 90015, USA</li>
+            <li><strong>合同号：</strong>SC2026-018　<strong>信用证号：</strong>LC2026SH001　<strong>发票号：</strong>INV-2026-001　<strong>发票日期：</strong>2026-10-20</li>
+            <li><strong>贸易术语：</strong>CIF LOS ANGELES　<strong>付款方式：</strong>L/C at sight</li>
+            <li><strong>货物：</strong>CERAMIC MUGS, 12 OZ, WHITE　<strong>数量：</strong>2,000 PCS　<strong>单价：</strong>USD 2.50/PC　<strong>总金额：</strong>USD 5,000.00</li>
+            <li><strong>唛头：</strong>GLOBAL/SC2026-018/LOS ANGELES/C/NO.1-40</li>
+            <li><strong>装运：</strong>SHANGHAI, CHINA → LOS ANGELES, USA</li>
+          </ul>
+        </div>
+        <form class="pf-form" data-form="invoice" autocomplete="off">
+          <div class="pf-grid">
+            <div class="pf-row full">
+              <label for="inv-buyer">发票抬头 <span class="en">To / Buyer</span></label>
+              <textarea id="inv-buyer" data-key="buyer" rows="2" placeholder="买方的名称和地址"></textarea>
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="inv-number">发票号码 <span class="en">Invoice No.</span></label>
+              <input id="inv-number" data-key="number" type="text" placeholder="INV-...">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="inv-date">发票日期 <span class="en">Date</span></label>
+              <input id="inv-date" data-key="date" type="text" placeholder="YYYY-MM-DD">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="inv-contract">合同号 <span class="en">Contract No.</span></label>
+              <input id="inv-contract" data-key="contract" type="text" placeholder="SC...">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="inv-lc">信用证号 <span class="en">L/C No.</span></label>
+              <input id="inv-lc" data-key="lc" type="text" placeholder="LC...">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="inv-term">贸易术语 <span class="en">Trade Term</span></label>
+              <input id="inv-term" data-key="term" type="text" placeholder="例如 CIF ...">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="inv-quantity">数量 <span class="en">Quantity</span></label>
+              <input id="inv-quantity" data-key="quantity" type="text" placeholder="数量和单位">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row full">
+              <label for="inv-goods">货物描述 <span class="en">Description of Goods</span></label>
+              <textarea id="inv-goods" data-key="goods" rows="2" placeholder="按信用证/合同填写，不能漏规格"></textarea>
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="inv-unit">单价 <span class="en">Unit Price</span></label>
+              <input id="inv-unit" data-key="unit" type="text" placeholder="币种 + 金额 + 单位">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="inv-amount">总金额 <span class="en">Amount</span></label>
+              <input id="inv-amount" data-key="amount" type="text" placeholder="币种 + 金额">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row full">
+              <label for="inv-marks">唛头 <span class="en">Shipping Marks</span></label>
+              <input id="inv-marks" data-key="marks" type="text" placeholder="照信用证/合同原文">
+              <div class="pf-feedback"></div>
+            </div>
+          </div>
+          <div class="pf-actions">
+            <button class="btn btn-primary btn-sm pf-check" type="button">核对答案</button>
+            <button class="btn btn-ghost btn-sm pf-reset" type="button">清空重做</button>
+          </div>
+          <div class="pf-summary" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- 装箱单 -->
+      <div class="pf-panel" id="pf-packing" role="tabpanel">
+        <div class="case-box">
+          <h4>业务资料 · 装箱单（同一笔业务）</h4>
+          <ul>
+            <li>买方、发票号、合同号、唛头、货物描述、数量均与商业发票相同。</li>
+            <li><strong>包装：</strong>40 CARTONS（每箱 50 PCS，共 2,000 PCS）</li>
+            <li><strong>净重：</strong>20 KG/CTN　<strong>毛重：</strong>22 KG/CTN　<strong>体积：</strong>0.05 CBM/CTN</li>
+            <li>请自己算出总净重、总毛重、总体积。</li>
+          </ul>
+        </div>
+        <form class="pf-form" data-form="packing" autocomplete="off">
+          <div class="pf-grid">
+            <div class="pf-row">
+              <label for="pk-number">发票号 / 合同号 <span class="en">Invoice / Contract No.</span></label>
+              <input id="pk-number" data-key="number" type="text" placeholder="填其中一个即可">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="pk-buyer">买方 <span class="en">Buyer</span></label>
+              <input id="pk-buyer" data-key="buyer" type="text" placeholder="买方名称">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row full">
+              <label for="pk-marks">唛头 <span class="en">Shipping Marks</span></label>
+              <input id="pk-marks" data-key="marks" type="text">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row full">
+              <label for="pk-goods">货物描述 <span class="en">Description of Goods</span></label>
+              <input id="pk-goods" data-key="goods" type="text">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="pk-quantity">数量 <span class="en">Quantity</span></label>
+              <input id="pk-quantity" data-key="quantity" type="text" placeholder="PCS">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="pk-cartons">件数 <span class="en">No. of Cartons</span></label>
+              <input id="pk-cartons" data-key="cartons" type="text" placeholder="... CARTONS">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="pk-net">总净重 <span class="en">Net Weight</span></label>
+              <input id="pk-net" data-key="net" type="text" placeholder="... KG">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="pk-gross">总毛重 <span class="en">Gross Weight</span></label>
+              <input id="pk-gross" data-key="gross" type="text" placeholder="... KG">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="pk-volume">总体积 <span class="en">Measurement</span></label>
+              <input id="pk-volume" data-key="volume" type="text" placeholder="... CBM">
+              <div class="pf-feedback"></div>
+            </div>
+          </div>
+          <div class="pf-actions">
+            <button class="btn btn-primary btn-sm pf-check" type="button">核对答案</button>
+            <button class="btn btn-ghost btn-sm pf-reset" type="button">清空重做</button>
+          </div>
+          <div class="pf-summary" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- 海运提单 -->
+      <div class="pf-panel" id="pf-bl" role="tabpanel">
+        <div class="case-box">
+          <h4>业务资料 · 海运提单（同一笔业务）</h4>
+          <ul>
+            <li><strong>提单号：</strong>SHBL2026-001　<strong>承运船舶/航次：</strong>EASTERN STAR V.026E</li>
+            <li><strong>托运人：</strong>SHANGHAI SUNRISE TRADING CO., LTD.　<strong>收货人：</strong>TO ORDER OF PACIFIC BANK　<strong>通知人：</strong>GLOBAL HOME GOODS LLC</li>
+            <li><strong>装货港：</strong>SHANGHAI, CHINA　<strong>卸货港：</strong>LOS ANGELES, USA</li>
+            <li><strong>装船日期：</strong>2026-10-22　<strong>运费：</strong>FREIGHT PREPAID</li>
+            <li><strong>包装件数：</strong>40 CARTONS　<strong>毛重：</strong>880 KGS　<strong>货物描述：</strong>CERAMIC MUGS, 12 OZ, WHITE</li>
+          </ul>
+        </div>
+        <form class="pf-form" data-form="bl" autocomplete="off">
+          <div class="pf-grid">
+            <div class="pf-row">
+              <label for="bl-number">提单号 <span class="en">B/L No.</span></label>
+              <input id="bl-number" data-key="number" type="text">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="bl-shipper">托运人 <span class="en">Shipper</span></label>
+              <input id="bl-shipper" data-key="shipper" type="text">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="bl-consignee">收货人 <span class="en">Consignee</span></label>
+              <input id="bl-consignee" data-key="consignee" type="text">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="bl-notify">通知人 <span class="en">Notify Party</span></label>
+              <input id="bl-notify" data-key="notify" type="text">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="bl-loading">装货港 <span class="en">Port of Loading</span></label>
+              <input id="bl-loading" data-key="loading" type="text">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="bl-discharge">卸货港 <span class="en">Port of Discharge</span></label>
+              <input id="bl-discharge" data-key="discharge" type="text">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="bl-vessel">船名 / 航次 <span class="en">Vessel / Voyage</span></label>
+              <input id="bl-vessel" data-key="vessel" type="text">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="bl-date">装船日期 <span class="en">Shipped on Board</span></label>
+              <input id="bl-date" data-key="date" type="text" placeholder="YYYY-MM-DD">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="bl-freight">运费条款 <span class="en">Freight</span></label>
+              <input id="bl-freight" data-key="freight" type="text" placeholder="FREIGHT ...">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="bl-packages">包装件数 <span class="en">No. &amp; Kind of Packages</span></label>
+              <input id="bl-packages" data-key="packages" type="text">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="bl-gross">毛重 <span class="en">Gross Weight</span></label>
+              <input id="bl-gross" data-key="gross" type="text">
+              <div class="pf-feedback"></div>
+            </div>
+            <div class="pf-row">
+              <label for="bl-goods">货物描述 <span class="en">Description of Goods</span></label>
+              <input id="bl-goods" data-key="goods" type="text">
+              <div class="pf-feedback"></div>
+            </div>
+          </div>
+          <div class="pf-actions">
+            <button class="btn btn-primary btn-sm pf-check" type="button">核对答案</button>
+            <button class="btn btn-ghost btn-sm pf-reset" type="button">清空重做</button>
+          </div>
+          <div class="pf-summary" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= 工具 3：审单找错 ================= -->
+    <section class="tool-card" id="audit">
+      <div class="eyebrow">工具 3 · 审单专项</div>
+      <h2>审单找错：这份发票有哪些不符点？</h2>
+      <p>下面是一份信用证要求与受益人提交的商业发票摘要。请逐行核对，在认为<strong>与信用证不符</strong>的行前打勾，然后点“核对找错”。注意：只有真正的不符点才勾选。</p>
+      <form id="audit-form" autocomplete="off">
+        <div class="table-wrap">
+          <table class="audit-table">
+            <thead>
+              <tr><th>勾选</th><th>项目</th><th>信用证要求</th><th>发票显示</th></tr>
+            </thead>
+            <tbody>
+              <tr data-row="1">
+                <td><input class="audit-check" type="checkbox" aria-label="第 1 行是否不符"></td>
+                <td><strong>发票抬头</strong></td>
+                <td>GLOBAL HOME GOODS LLC</td>
+                <td>GLOBAL HOME GOODS LLC
+                  <div class="audit-explain" data-note="发票抬头做成申请人 GLOBAL HOME GOODS LLC，符合信用证要求。"></div>
+                </td>
+              </tr>
+              <tr data-row="2">
+                <td><input class="audit-check" type="checkbox" aria-label="第 2 行是否不符"></td>
+                <td><strong>货物描述</strong></td>
+                <td>CERAMIC MUGS, 12 OZ, WHITE</td>
+                <td>CERAMIC MUGS, WHITE
+                  <div class="audit-explain" data-note="漏掉了规格 12 OZ。UCP600 第18条(c)要求发票货物描述与信用证规定相符，不能自行简化。"></div>
+                </td>
+              </tr>
+              <tr data-row="3">
+                <td><input class="audit-check" type="checkbox" aria-label="第 3 行是否不符"></td>
+                <td><strong>数量</strong></td>
+                <td>2,000 PCS（允许 5% 溢短装）</td>
+                <td>2,000 PCS
+                  <div class="audit-explain" data-note="数量 2,000 PCS 在信用证允许范围内，与要求相符。"></div>
+                </td>
+              </tr>
+              <tr data-row="4">
+                <td><input class="audit-check" type="checkbox" aria-label="第 4 行是否不符"></td>
+                <td><strong>贸易术语</strong></td>
+                <td>CIF LOS ANGELES</td>
+                <td>CIF SHANGHAI
+                  <div class="audit-explain" data-note="CIF 后面应接目的港 LOS ANGELES，不是装运港 SHANGHAI；地点与信用证不符。"></div>
+                </td>
+              </tr>
+              <tr data-row="5">
+                <td><input class="audit-check" type="checkbox" aria-label="第 5 行是否不符"></td>
+                <td><strong>发票金额</strong></td>
+                <td>USD 5,000.00</td>
+                <td>USD 5,200.00
+                  <div class="audit-explain" data-note="发票金额超过信用证允许金额，银行可拒收（UCP600 第18条(b)）；除非信用证另有规定或银行被授权支付。"></div>
+                </td>
+              </tr>
+              <tr data-row="6">
+                <td><input class="audit-check" type="checkbox" aria-label="第 6 行是否不符"></td>
+                <td><strong>唛头</strong></td>
+                <td>GLOBAL/SC2026-018/LOS ANGELES/C/NO.1-40</td>
+                <td>GLOBAL/SC2026-018/LOS ANGELES/C/NO.1-40
+                  <div class="audit-explain" data-note="唛头与信用证要求一致，不应勾选。"></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="audit-actions">
+          <button class="btn btn-primary btn-sm audit-check" type="button">核对找错</button>
+          <button class="btn btn-ghost btn-sm audit-reset" type="button">清空重做</button>
+        </div>
+        <div class="audit-summary" id="audit-summary" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- ================= 速查清单 ================= -->
+    <section class="tool-card" id="checklists">
+      <div class="eyebrow">工具 4 · 考前清单</div>
+      <h2>审证、审单两张清单</h2>
+      <p>拿到信用证先“审证”，制单后“审单”。下面两张清单可以直接打印出来，每次做题时逐项打勾。</p>
+      <div class="checklist-grid">
+        <div class="checklist-col">
+          <h4>审证清单（出口商收到 L/C 时）</h4>
+          <ul>
+            <li>开证行名称、地址、资信；是否由通知行核验真实性</li>
+            <li>信用证号码、开证日期、有效期、到期地点</li>
+            <li>申请人、受益人的名称和地址是否正确</li>
+            <li>金额、币种、溢短装/金额增减条款</li>
+            <li>货物描述、数量、单价、规格、贸易术语</li>
+            <li>装运期、交单期、装运港、目的港、分批/转运</li>
+            <li>单据种类、份数、签署、认证、背书要求</li>
+            <li>软条款、费用承担、银行费用、适用惯例（UCP600）</li>
+          </ul>
+        </div>
+        <div class="checklist-col">
+          <h4>审单清单（交单前逐项核对）</h4>
+          <ul>
+            <li>单证相符：各单据与信用证条款一致</li>
+            <li>单单相符：品名、数量、金额、唛头、日期一致</li>
+            <li>发票金额不超过信用证允许金额</li>
+            <li>提单装船日期不晚于最迟装运期</li>
+            <li>保险单日期不晚于装运日；金额至少 110%</li>
+            <li>发票货物描述与信用证规定相符</li>
+            <li>正本份数、签章、背书、认证是否齐全</li>
+            <li>交单期、到期日、银行工作日是否算对</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout warn">
+        <p><span class="label">提醒：</span>本页所有业务资料均为教学模拟，公司、银行、信用证号、提单号均为虚构，仅用于练习填制和审单，不对应真实交易。</p>
+      </div>
+    </section>
+
+    <div class="chapter-cta">
+      <div><b>练完了？去题库检验一下</b><span>重点刷第 4、5、6、7、10 章，以及“真题改编”和“全真模拟”</span></div>
+      <a class="btn btn-primary btn-sm" href="03_题库与真题练习.html">去题库练习 →</a>
+    </div>
+  </main>
+
+  <nav class="mobile-tabbar" aria-label="底部快捷导航">
+    <a href="00_开始这里.html" data-tab="home"><span class="tab-ico" aria-hidden="true">🏠</span>首页</a>
+    <a href="02_零基础学习手册.html" data-tab="learn"><span class="tab-ico" aria-hidden="true">📖</span>手册</a>
+    <a href="03_题库与真题练习.html" data-tab="quiz"><span class="tab-ico" aria-hidden="true">✍️</span>题库</a>
+    <a href="04_单证实操工作台.html" data-tab="practice"><span class="tab-ico" aria-hidden="true">🧾</span>实操</a>
+    <a href="05_考前冲刺速查.html" data-tab="sprint"><span class="tab-ico" aria-hidden="true">⚡</span>速查</a>
+  </nav>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>单证通关 · 外贸单证备考资料包　｜　学习手册 · 题库 · 实操 · 冲刺速查</div>
+      <div><a href="00_开始这里.html">首页</a>　·　<a href="01_备考指南.html">备考指南</a>　·　<a href="05_考前冲刺速查.html">冲刺速查</a>　·　<a href="06_推荐书单.html">推荐书单</a></div>
+    </div>
+  </footer>
+  <button class="to-top" type="button" aria-label="返回顶部">↑</button>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/practice.js"></script>
+</body>
+</html>

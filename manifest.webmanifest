@@ -1,0 +1,17 @@
+{
+  "name": "单证通关 · 外贸单证备考资料包",
+  "short_name": "单证通关",
+  "description": "外贸单证备考：零基础学习手册、221 题题库、实操工作台、考前速查",
+  "lang": "zh-CN",
+  "start_url": "./00_开始这里.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f3e8",
+  "theme_color": "#0f5c55",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

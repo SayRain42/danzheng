@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0f5c55">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="单证通关">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>题库与真题练习 · 外贸单证备考资料包</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/mobile.css">
+</head>
+<body data-page="quiz">
+  <div id="read-progress"></div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="00_开始这里.html"><span class="brand-mark">单</span>单证通关<small>外贸单证备考资料包</small></a>
+      <button class="nav-toggle" aria-label="打开导航菜单" aria-expanded="false">☰ 目录</button>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="00_开始这里.html" data-page="home">首页</a>
+        <a href="01_备考指南.html" data-page="guide">备考指南</a>
+        <a href="02_零基础学习手册.html" data-page="learn">学习手册</a>
+        <a href="03_题库与真题练习.html" data-page="quiz">题库练习</a>
+        <a href="04_单证实操工作台.html" data-page="practice">实操工作台</a>
+        <a href="05_考前冲刺速查.html" data-page="sprint">冲刺速查</a>
+        <a href="06_推荐书单.html" data-page="books">推荐书单</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div class="eyebrow">03 · 题库与真题练习</div>
+      <h1>做完再对答案，把每个考点练成肌肉记忆</h1>
+      <p class="lead">题库共 <strong>221 题</strong>：章节练习 141 题（含 2022 年公开真题回忆改编 19 题）+ 全真模拟卷 80 题。支持单选、多选、判断，自动判分、错题本、收藏夹；选好答案后<span class="kbd-only">按 <kbd>Space</kbd> 或 <kbd>Enter</kbd> 提交，立刻核对答案和解析，再按 <kbd>Space</kbd> 可收起 / 展开</span><span class="touch-inline">点底部「提交答案」立刻核对答案和解析，再点「收起解析 / 展开解析」可收起或再看</span>。</p>
+      <div class="tag-row">
+        <span class="tag tag-gold">221 题</span>
+        <span class="tag tag-blue">10 章全覆盖</span>
+        <span class="tag tag-coral">真题改编 19 题</span>
+        <span class="tag tag-green"><span class="kbd-only">快捷键</span>看答案解析</span>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <p><span class="label">30 秒上手：</span>① 选练习模式（章节 / 随机 / 全真模拟 / 真题改编 / 错题本 / 收藏夹）→ ② 选题型和题量 → ③ 点“开始练习”。<span class="kbd-only">答题时按 <kbd>A</kbd>–<kbd>E</kbd> 或 <kbd>1</kbd>–<kbd>5</kbd> 选择；<strong>选好后按 <kbd>Space</kbd> 或 <kbd>Enter</kbd> 提交并显示正确答案和解析，再按 <kbd>Space</kbd> 可收起 / 展开</strong>；按 <kbd>→</kbd> 下一题、<kbd>←</kbd> 上一题、<kbd>S</kbd> 收藏、<kbd>Esc</kbd> 返回设置。完全不会时可点“直接看答案”（该题记为未作答）。多选题要全部选对才得分。</span><span class="touch-inline">答题时点选项选答案（多选题可点多个）；<strong>点底部「提交答案」立刻显示正确答案和解析，点「收起解析 / 展开解析」可收起或再看</strong>；点「下一题」继续、点「看答案」可直接核对（该题记为未作答）；收藏和退出在题目下方。多选题要全部选对才得分。</span></p>
+    </div>
+
+    <div class="callout tip touch-only">
+      <p><span class="label">📱 iPhone 用法：</span>点选项选答案（多选可点多个）→ 点底部 <strong>「提交答案」</strong>，立刻显示对错、正确答案和解析 → 点 <strong>「下一题」</strong>。不会做可点 <strong>「看答案」</strong>（记为未作答）。解析可随时「收起 / 展开」；收藏和退出在题目下方。</p>
+    </div>
+    <!-- ================= 题库主界面 ================= -->
+    <section class="quiz-shell" aria-label="单证题库练习">
+      <!-- 设置面板 -->
+      <div id="quiz-home">
+        <div class="eyebrow">选择练习模式</div>
+        <div class="mode-grid">
+          <button class="mode-btn active" type="button" data-mode="chapter" aria-pressed="true"><b>章节练习</b><span>141 题 · 按章逐个突破</span></button>
+          <button class="mode-btn" type="button" data-mode="random" aria-pressed="false"><b>随机练习</b><span>221 题 · 打乱顺序综合练</span></button>
+          <button class="mode-btn" type="button" data-mode="mock" aria-pressed="false"><b>全真模拟</b><span>80 题 · 40 单选 + 20 多选 + 20 判断</span></button>
+          <button class="mode-btn" type="button" data-mode="real" aria-pressed="false"><b>真题改编</b><span>19 题 · 2022 年公开真题回忆改编</span></button>
+          <button class="mode-btn" type="button" data-mode="wrong" aria-pressed="false"><b>错题本</b><span>自动收录答错 / 未作答的题</span></button>
+          <button class="mode-btn" type="button" data-mode="bookmark" aria-pressed="false"><b>收藏夹</b><span>做题时<span class="kbd-only">按 S 或</span>点“收藏”加入</span></button>
+        </div>
+
+        <div class="form-row">
+          <div class="field" id="field-chapter">
+            <label for="quiz-chapter">选择章节</label>
+            <select id="quiz-chapter" aria-label="选择章节"></select>
+          </div>
+          <div class="field">
+            <label for="quiz-type">选择题型</label>
+            <select id="quiz-type" aria-label="选择题型">
+              <option value="all">全部题型</option>
+              <option value="single">单选题</option>
+              <option value="multi">多选题</option>
+              <option value="judge">判断题</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quiz-count">每组题量</label>
+            <select id="quiz-count" aria-label="选择每组题量">
+              <option value="10">10 题</option>
+              <option value="20">20 题</option>
+              <option value="30">30 题</option>
+              <option value="50">50 题</option>
+              <option value="80">80 题</option>
+              <option value="0">全部题目</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn btn-primary" id="start-quiz" type="button">开始练习 →</button>
+          <button class="btn btn-ghost btn-sm" id="btn-clear-stats" type="button">清空学习记录</button>
+          <span class="quiz-tip" id="quiz-message" role="status" aria-live="polite"></span>
+        </div>
+        <div class="quiz-stats-mini" id="quiz-home-stats"></div>
+        <div class="kbd-row" aria-label="快捷键说明">
+          <span><kbd>A</kbd>–<kbd>E</kbd> / <kbd>1</kbd>–<kbd>5</kbd> 选择</span>
+          <span><kbd>Enter</kbd> 提交 / 下一题</span>
+          <span><kbd>Space</kbd> 提交并看答案 / 收起</span>
+          <span><kbd>←</kbd> <kbd>→</kbd> 上一题 / 下一题</span>
+          <span><kbd>S</kbd> 收藏</span>
+          <span><kbd>Esc</kbd> 返回设置</span>
+        </div>
+        <p class="quiz-tip" style="margin-top:10px">练习记录保存在当前浏览器本地：换浏览器或清除浏览器数据后不会同步。全真模拟默认抽 80 题；真题改编默认全部 19 题；其他模式可自选每组题量。</p>
+      </div>
+
+      <!-- 答题面板 -->
+      <div id="quiz-play" hidden>
+        <div class="quiz-topbar">
+          <div class="quiz-meta" id="q-meta"></div>
+          <div class="quiz-progress"><span id="quiz-counter">第 1 题</span>　·　⏱ <span id="quiz-timer">00:00</span></div>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="quiz-progress-fill"></div></div>
+        <div class="question-card">
+          <div class="quiz-tip" id="q-type-rule"></div>
+          <div class="q-stem" id="q-stem"></div>
+          <div class="q-options" id="q-options"></div>
+          <div class="q-actions" id="q-actions">
+            <button class="primary" id="btn-submit" type="button">提交答案 (Enter)</button>
+            <button class="coral" id="btn-reveal" type="button">直接看答案 (Space)</button>
+            <button id="btn-prev" type="button">← 上一题</button>
+            <button id="btn-next" type="button" hidden>下一题 (→)</button>
+            <button class="primary" id="btn-finish" type="button" hidden>交卷看成绩</button>
+          </div>
+          <div class="feedback" id="q-feedback" hidden></div>
+          <div class="q-more" id="q-more">
+            <button id="btn-bookmark" type="button" aria-pressed="false">☆ 收藏 (S)</button>
+            <button id="btn-quit" type="button">退出练习</button>
+          </div>
+        </div>
+        <p class="quiz-tip kbd-only" style="margin-top:12px">提示：多选题按 <kbd>A</kbd>–<kbd>E</kbd> 可多选，再按一次取消。自己先选好答案，再按 <kbd>Space</kbd> 或 <kbd>Enter</kbd> 提交并核对答案和解析；提交后再按 <kbd>Space</kbd> 可收起 / 展开解析。还没选答案就按 <kbd>Space</kbd> 会先提示你作答；完全不会时可点“直接看答案”，该题会记为未作答。</p>
+        <p class="quiz-tip touch-only" style="margin-top:12px">提示：多选题可点多个选项，再点一次取消。选好后点底部「提交答案」；提交后点「下一题」继续。题目较长时上下滑动即可，底部按钮始终固定在屏幕下方。</p>
+      </div>
+
+      <!-- 成绩面板 -->
+      <div id="quiz-result" hidden></div>
+    </section>
+
+    <!-- ================= 题库说明 ================= -->
+    <section class="chapter" id="bank-info">
+      <div class="chapter-head">
+        <div class="chapter-no">题</div>
+        <div>
+          <h2>题库构成与练习建议</h2>
+          <div class="sub">先章节、再专项、后整卷：把 221 题用出 3 倍效果</div>
+        </div>
+      </div>
+
+      <h3>1. 题库里有什么？</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>题型</th><th>题量</th><th>来源 / 用途</th></tr></thead>
+          <tbody>
+            <tr><td>章节练习</td><td>141 题</td><td>按 10 章知识点原创编排；其中 19 题标注“2022真题改编”，与真题一起练</td></tr>
+            <tr><td>全真模拟卷</td><td>80 题</td><td>40 单选 + 20 多选 + 20 判断，每章 8 题；用于考前整卷计时</td></tr>
+            <tr><td>真题改编</td><td>19 题</td><td>来自公开的 2022 年外贸单证考试回忆版，整理、改编并补全解析；可在“真题改编”模式单独练</td></tr>
+            <tr><td>合计</td><td><strong>221 题</strong></td><td>单选题 113、多选题 48、判断题 60；错题自动进错题本，收藏进收藏夹</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2. 各章题量分布</h3>
+      <div class="table-wrap">
+        <table class="table-compact">
+          <thead><tr><th>章节</th><th>章节题</th><th>模拟题</th><th>合计</th><th>建议优先级</th></tr></thead>
+          <tbody>
+            <tr><td>第 1 章 单证概述与国际贸易基础</td><td>12</td><td>8</td><td>20</td><td>★★★☆☆</td></tr>
+            <tr><td>第 2 章 出口准备与合同</td><td>14</td><td>8</td><td>22</td><td>★★★★☆</td></tr>
+            <tr><td>第 3 章 信用证</td><td>18</td><td>8</td><td>26</td><td>★★★★★</td></tr>
+            <tr><td>第 4 章 商业发票</td><td>16</td><td>8</td><td>24</td><td>★★★★★</td></tr>
+            <tr><td>第 5 章 装箱单、重量单与唛头</td><td>10</td><td>8</td><td>18</td><td>★★★☆☆</td></tr>
+            <tr><td>第 6 章 运输单据</td><td>20</td><td>8</td><td>28</td><td>★★★★★</td></tr>
+            <tr><td>第 7 章 保险单</td><td>12</td><td>8</td><td>20</td><td>★★★★☆</td></tr>
+            <tr><td>第 8 章 原产地证与检验检疫</td><td>12</td><td>8</td><td>20</td><td>★★★★☆</td></tr>
+            <tr><td>第 9 章 其他单据与汇票</td><td>12</td><td>8</td><td>20</td><td>★★★★☆</td></tr>
+            <tr><td>第 10 章 审单、改单与交单归档</td><td>15</td><td>8</td><td>23</td><td>★★★★★</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3. 三阶段刷题法</h3>
+      <ol class="steps">
+        <li><strong>第一轮：按章学、按章练。</strong>学完手册一章，立刻用“章节练习”做对应章节 10–20 题；做完先看解析，再把错题所在段落回读一遍。</li>
+        <li><strong>第二轮：专项突破 + 真题改编。</strong>用“选择题型”专攻多选题和判断题；再用“真题改编”模式把 19 题做 2 遍，重点体会命题人的陷阱（时间、数字、单据对应关系）。</li>
+        <li><strong>第三轮：整卷计时 + 错题本。</strong>考前用“全真模拟”80 题限时 60 分钟，做完看成绩和错题；第二天只做错题本，直到错题清零。</li>
+      </ol>
+
+      <div class="callout exam">
+        <p><span class="label">得分策略：</span>单选题和判断题先拿稳；多选题少选、错选都不得分，没把握的选项不要贪多。遇到计算题（保险金额、CFR/CIF 换算、溢短装）先写公式再代数；遇到时间题先分清“最迟装运期 / 交单期 / 到期日”。</p>
+      </div>
+
+      <h3><span class="kbd-only">4. 快捷键速查</span><span class="touch-inline">4. 手机答题速查</span></h3>
+      <div class="table-wrap kbd-only">
+        <table class="table-compact">
+          <thead><tr><th>按键</th><th>作用</th><th>什么时候用</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>A</kbd>–<kbd>E</kbd> 或 <kbd>1</kbd>–<kbd>5</kbd></td><td>选择 / 取消选项</td><td>答题时；多选题可多次按</td></tr>
+            <tr><td><kbd>Enter</kbd></td><td>提交当前题；已提交后进入下一题</td><td>做完选择后</td></tr>
+            <tr><td><kbd>Space</kbd></td><td><strong>选好答案后：提交并显示解析；已提交后：收起 / 展开解析</strong>（未选答案时先提示）</td><td>自己做完核对；或做完后想遮住解析再想一遍</td></tr>
+            <tr><td><kbd>→</kbd> / <kbd>←</kbd></td><td>下一题 / 上一题</td><td>已提交后翻题</td></tr>
+            <tr><td><kbd>S</kbd></td><td>收藏 / 取消收藏</td><td>标记易错题、重点题（不用 B，因为 B 是选项键）</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>返回设置面板</td><td>想换模式或换章节</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ol class="steps touch-only">
+        <li><strong>选答案：</strong>点选项即可；多选题可点多个，再点一次取消。</li>
+        <li><strong>提交并看解析：</strong>点屏幕底部的「提交答案」，立刻显示对错、正确答案和解析。</li>
+        <li><strong>看答案 / 收起解析：</strong>不会做点「看答案」（该题记为未作答）；解析可随时「收起解析 / 展开解析」。</li>
+        <li><strong>翻题与交卷：</strong>点「下一题」「← 上一题」；最后一题点「交卷看成绩」。</li>
+        <li><strong>收藏 / 退出：</strong>点题目下方的「☆ 收藏」和「退出练习」。</li>
+      </ol>
+
+      <div class="callout warn">
+        <p><span class="label">关于“真题”和“实时考题”的说明：</span>本资料包中的“2022真题改编”来自公开网络上的 2022 年外贸单证考试回忆版，经核对、整理、改编并补写解析，<strong>不是官方逐字原题</strong>；“全真模拟”是依据常考考点原创的模拟题，<strong>不是押题</strong>。外贸单证考试每年题目会更新，2026 年最新真题请以官方考试机构或正规出版社发布为准；本页题目会随资料包版本更新。</p>
+      </div>
+
+      <div class="chapter-cta">
+        <div><b>题做完了，回手册把错题对应的知识点再读一遍</b><span>错题 → 回读 → 再做，才是有效刷题</span></div>
+        <a class="btn btn-primary btn-sm" href="02_零基础学习手册.html">回到学习手册 →</a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-tabbar" aria-label="底部快捷导航">
+    <a href="00_开始这里.html" data-tab="home"><span class="tab-ico" aria-hidden="true">🏠</span>首页</a>
+    <a href="02_零基础学习手册.html" data-tab="learn"><span class="tab-ico" aria-hidden="true">📖</span>手册</a>
+    <a href="03_题库与真题练习.html" data-tab="quiz"><span class="tab-ico" aria-hidden="true">✍️</span>题库</a>
+    <a href="04_单证实操工作台.html" data-tab="practice"><span class="tab-ico" aria-hidden="true">🧾</span>实操</a>
+    <a href="05_考前冲刺速查.html" data-tab="sprint"><span class="tab-ico" aria-hidden="true">⚡</span>速查</a>
+  </nav>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>单证通关 · 外贸单证备考资料包　｜　学习手册 · 题库 · 实操 · 冲刺速查</div>
+      <div><a href="00_开始这里.html">首页</a>　·　<a href="01_备考指南.html">备考指南</a>　·　<a href="02_零基础学习手册.html">学习手册</a>　·　<a href="05_考前冲刺速查.html">冲刺速查</a></div>
+    </div>
+  </footer>
+  <button class="to-top" type="button" aria-label="返回顶部">↑</button>
+
+  <script src="assets/quiz-data-1.js"></script>
+  <script src="assets/quiz-data-2.js"></script>
+  <script src="assets/quiz-data-3.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/quiz.js"></script>
+</body>
+</html>
