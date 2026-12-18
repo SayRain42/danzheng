@@ -2,7 +2,7 @@
  * 首次联网打开后，把 7 个页面、题库、实操脚本和图标全部缓存到手机；
  * 之后没有网络也能继续看手册、刷题、用实操工作台。
  */
-const VERSION = "danzheng-v2";
+const VERSION = "danzheng-v3";
 const CORE = [
   "./",
   "./index.html",
@@ -31,7 +31,7 @@ const CORE = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(VERSION)
-      .then((cache) => cache.addAll(CORE))
+      .then((cache) => cache.addAll(CORE.map((url) => new Request(new URL(url, self.location.href), { cache: "reload" }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -47,12 +47,14 @@ self.addEventListener("activate", (event) => {
 // 页面导航：在线时优先取最新版并顺手更新缓存；断网时回退到缓存。
 async function networkFirst(request) {
   const cache = await caches.open(VERSION);
+  const url = new URL(request.url);
+  const cacheKey = url.origin + url.pathname;
   try {
-    const response = await fetch(request);
-    if (response && response.ok) cache.put(request, response.clone());
+    const response = await fetch(request, { cache: "no-cache" });
+    if (response && response.ok) cache.put(cacheKey, response.clone());
     return response;
   } catch (err) {
-    const cached = await cache.match(request, { ignoreSearch: true });
+    const cached = (await cache.match(cacheKey)) || (await cache.match(request, { ignoreSearch: true }));
     if (cached) return cached;
     if (request.mode === "navigate") {
       const fallback = await cache.match("./index.html");
