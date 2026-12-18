@@ -2,7 +2,7 @@
  * 首次联网打开后，把 7 个页面、题库、实操脚本和图标全部缓存到手机；
  * 之后没有网络也能继续看手册、刷题、用实操工作台。
  */
-const VERSION = "danzheng-v3";
+const VERSION = "danzheng-v5";
 const CORE = [
   "./",
   "./index.html",

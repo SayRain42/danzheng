@@ -116,6 +116,59 @@
   var btnSubmit = $("#btn-submit"), btnReveal = $("#btn-reveal"), btnPrev = $("#btn-prev"),
       btnNext = $("#btn-next"), btnBookmark = $("#btn-bookmark"), btnFinish = $("#btn-finish");
 
+  // ---------- 继续上次学习（阅读位置由 app.js 的 DZReading 提供） ----------
+  function resumeInfo() {
+    try {
+      var r = window.DZReading ? window.DZReading.get() : null;
+      // 只在真的读过一点（离开过顶部）时才算“上次学习”，避免刚打开就离开也弹续学
+      return r && Number(r.y) > 40 ? r : null;
+    } catch (e) { return null; }
+  }
+  function resumeHref() {
+    var r = resumeInfo();
+    if (window.DZReading) return window.DZReading.href(r);
+    return "02_零基础学习手册.html";
+  }
+  function resumeLabel() {
+    var r = resumeInfo();
+    if (r && window.DZReading) return window.DZReading.label(r);
+    return "";
+  }
+  function renderHomeResume() {
+    var slot = document.getElementById("resume-home-slot");
+    if (!slot) return;
+    var r = resumeInfo();
+    if (!r) { slot.hidden = true; slot.innerHTML = ""; return; }
+    slot.hidden = false;
+    slot.innerHTML =
+      '<a class="resume-banner" href="' + esc(resumeHref()) + '">' +
+      '<span class="resume-banner-ico" aria-hidden="true">📖</span>' +
+      '<span class="resume-banner-text"><b>继续上次学习</b><small>' + esc(resumeLabel()) + '</small></span>' +
+      '<span class="resume-banner-go">一键返回 →</span>' +
+      '</a>';
+  }
+  function updateResumeLinks() {
+    var r = resumeInfo();
+    $$("[data-resume-link]").forEach(function (a) {
+      a.setAttribute("href", resumeHref());
+      var main = a.querySelector(".resume-learn-main");
+      var sub = a.querySelector(".resume-learn-sub");
+      if (main) main.textContent = r ? "📖 继续学习" : "📖 去学习手册";
+      if (sub) sub.textContent = r ? resumeLabel() : "从第 1 章开始读";
+      if (a.id === "q-resume-link") {
+        a.textContent = r ? "📖 继续学习" : "📖 去学习手册";
+        a.setAttribute("title", r ? "回到上次读到：" + resumeLabel() : "打开学习手册");
+        a.setAttribute("aria-label", r ? "继续上次学习：" + resumeLabel() : "打开学习手册");
+      }
+    });
+  }
+  renderHomeResume();
+  updateResumeLinks();
+  window.addEventListener("pageshow", function () {
+    renderHomeResume();
+    updateResumeLinks();
+  });
+
   // 初始化下拉
   CHAPTERS.forEach(function (c) {
     var o = document.createElement("option");
@@ -453,6 +506,12 @@
       reviewHtml += '</div>';
     }
     var wrongBtn = '<button class="btn btn-primary" id="res-wrong-btn">重练错题本</button>';
+    var rInfo = resumeInfo();
+    var resumeBtn =
+      '<a class="btn btn-primary resume-learn" id="res-learn-btn" data-resume-link href="' + esc(resumeHref()) + '">' +
+      '<span class="resume-learn-main">' + (rInfo ? "📖 继续学习" : "📖 去学习手册") + '</span>' +
+      '<span class="resume-learn-sub">' + esc(rInfo ? resumeLabel() : "从第 1 章开始读") + '</span>' +
+      '</a>';
     result.innerHTML =
       '<div class="result-card">' +
       '<div class="eyebrow" style="justify-content:center">本组完成</div>' +
@@ -463,13 +522,16 @@
       '<div><b>' + (total - correct) + '</b><span>答错 / 未作答</span></div>' +
       '<div><b>' + fmtTime(sec) + '</b><span>用时</span></div>' +
       '</div>' +
-      '<div class="quiz-actions" style="justify-content:center">' +
+      '<div class="quiz-actions result-actions" style="justify-content:center">' +
+      resumeBtn +
       '<button class="btn btn-primary" id="res-again-btn">再来一组</button>' +
       wrongBtn +
       '<button class="btn btn-ghost" id="res-home-btn">返回设置</button>' +
       '</div>' +
+      '<p class="resume-result-tip">' + (rInfo ? "已记住你上次读到的地方，点「继续学习」一键接着学。" : "还没有阅读记录，点「去学习手册」从第 1 章开始。") + '</p>' +
       '</div>' + reviewHtml;
     showPanel("result");
+    updateResumeLinks();
     window.scrollTo({ top: result.getBoundingClientRect().top + window.scrollY - 86, behavior: "smooth" });
     $("#res-again-btn").addEventListener("click", function () { startQuiz(state.mode); });
     $("#res-wrong-btn").addEventListener("click", function () {
@@ -484,6 +546,8 @@
     stopTimer();
     showPanel("home");
     updateHomeStats();
+    renderHomeResume();
+    updateResumeLinks();
     if (msg) msg.textContent = "";
     window.scrollTo({ top: home.getBoundingClientRect().top + window.scrollY - 86, behavior: "smooth" });
   }

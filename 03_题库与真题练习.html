@@ -60,6 +60,7 @@
     <section class="quiz-shell" aria-label="单证题库练习">
       <!-- 设置面板 -->
       <div id="quiz-home">
+        <div id="resume-home-slot" class="resume-home-slot" hidden></div>
         <div class="eyebrow">选择练习模式</div>
         <div class="mode-grid">
           <button class="mode-btn active" type="button" data-mode="chapter" aria-pressed="true"><b>章节练习</b><span>141 题 · 按章逐个突破</span></button>
@@ -136,6 +137,7 @@
           <div class="q-more" id="q-more">
             <button id="btn-bookmark" type="button" aria-pressed="false">☆ 收藏 (S)</button>
             <button id="btn-quit" type="button">退出练习</button>
+            <a id="q-resume-link" data-resume-link href="02_零基础学习手册.html">📖 继续学习</a>
           </div>
         </div>
         <p class="quiz-tip kbd-only" style="margin-top:12px">提示：多选题按 <kbd>A</kbd>–<kbd>E</kbd> 可多选，再按一次取消。自己先选好答案，再按 <kbd>Space</kbd> 或 <kbd>Enter</kbd> 提交并核对答案和解析；提交后再按 <kbd>Space</kbd> 可收起 / 展开解析。还没选答案就按 <kbd>Space</kbd> 会先提示你作答；完全不会时可点“直接看答案”，该题会记为未作答。</p>
